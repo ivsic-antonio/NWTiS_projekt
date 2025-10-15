@@ -1,0 +1,32 @@
+<ui:composition template="predlozak.xhtml"
+    xmlns:ui="jakarta.faces.facelets"
+    xmlns:h="jakarta.faces.html"
+    xmlns:f="jakarta.faces.core">
+
+    <ui:define name="title">Zadaća 3 - Prijava korisnika</ui:define>
+    <ui:define name="content">
+        <div class="status-section" style="max-width:600px; margin:50px auto; padding:40px 32px;">
+            <h2 style="text-align:left; font-size:2em; margin-bottom:30px;">Prijava korisnika</h2>
+            <form method="POST" action="j_security_check" style="display:flex;flex-direction:column;gap:28px;">
+                <div>
+                    <label for="j_username" style="font-size:1.1em;">Korisničko ime</label><br/>
+                    <input type="text" name="j_username" id="j_username"
+                           style="width:100%;font-size:1.2em;padding:12px 10px;margin-top:6px;" required="required" />
+                </div>
+                <div>
+                    <label for="j_password" style="font-size:1.1em;">Lozinka</label><br/>
+                    <input type="password" name="j_password" id="j_password"
+                           style="width:100%;font-size:1.2em;padding:12px 10px;margin-top:6px;" required="required" />
+                </div>
+                <input type="submit" value="Prijavi se"
+                       style="width:100%;font-size:1.2em;padding:12px 0;margin-top:10px;"/>
+            </form>
+            <ui:fragment rendered="#{param['error'] == 'true'}">
+                <div style="color:#c62828; margin-top:20px; text-align:left;">
+                    Neispravno korisničko ime ili lozinka.
+                </div>
+            </ui:fragment>
+        </div>
+    </ui:define>
+    <ui:define name="nav"/>
+</ui:composition>

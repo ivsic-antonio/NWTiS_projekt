@@ -1,0 +1,136 @@
+<ui:composition template="/predlozak.xhtml"
+    xmlns:ui="jakarta.faces.facelets"
+    xmlns:h="jakarta.faces.html"
+    xmlns:f="jakarta.faces.core">
+
+    <ui:define name="title">Nadzorna konzola partnera/restorana</ui:define>
+    <ui:define name="content">
+        <style>
+            .console-container {
+                max-width: 650px;
+                margin: 30px auto 0 auto;
+                padding: 32px 28px 28px 28px;
+                background: #f7fafd;
+                border-radius: 14px;
+                box-shadow: 0 2px 16px #0002;
+            }
+            .console-title {
+                margin-bottom: 18px;
+                font-size: 2em;
+                color: #1976d2;
+                font-weight: bold;
+                letter-spacing: 1px;
+            }
+            .status-table {
+                width: 100%;
+                border-collapse: separate;
+                border-spacing: 0 8px;
+                margin-bottom: 20px;
+            }
+            .status-table th, .status-table td {
+                padding: 10px 14px;
+                text-align: center;
+                font-size: 1.08em;
+            }
+            .status-table th {
+                background: #e3eaf6;
+                color: #1976d2;
+                font-weight: 600;
+                border-bottom: 2px solid #1976d2;
+            }
+            .status-badge {
+                display: inline-block;
+                padding: 4px 14px;
+                border-radius: 20px;
+                font-weight: 600;
+                font-size: 1em;
+            }
+            .status-up {
+                background: #d7f7d7;
+                color: #218838;
+                border: 1px solid #b2e9b2;
+            }
+            .status-down {
+                background: #ffeaea;
+                color: #c82333;
+                border: 1px solid #f5b2b2;
+            }
+            .action-btn {
+                background: #1976d2;
+                color: #fff;
+                border: none;
+                border-radius: 8px;
+                padding: 7px 18px;
+                font-size: 1em;
+                font-weight: 500;
+                margin: 0 2px;
+                cursor: pointer;
+                transition: background 0.15s;
+            }
+            .action-btn:hover { background: #1565c0; }
+            .danger-btn {
+                background: #c82333;
+            }
+            .danger-btn:hover {
+                background: #a71d2a;
+            }
+            .status-message {
+                margin-top: 16px;
+                font-size: 1.1em;
+                font-weight: bold;
+                color: #1976d2;
+                min-height: 24px;
+                display: block;
+            }
+        </style>
+
+        <div class="console-container">
+            <div class="console-title">Nadzorna konzola partnera/restorana</div>
+            <h:form id="upravljanjeForm">
+                <table class="status-table">
+                    <tr>
+                        <th>Dio ID</th>
+                        <th>Status</th>
+                        <th>Pauza</th>
+                        <th>Start</th>
+                    </tr>
+                    <ui:repeat value="#{[1]}" var="dioId">
+                        <tr>
+                            <td>#{dioId}</td>
+                            <td>
+                                <h:outputText value="#{upravljanjeServerom.provjeriStatusDijela(dioId)}"
+                                    styleClass="#{upravljanjeServerom.provjeriStatusDijela(dioId) eq 'radi' ? 'status-badge status-up' : 'status-badge status-down'}"
+                                    />
+                            </td>
+                            <td>
+                                <h:commandButton value="Pauza" action="#{upravljanjeServerom.aktivirajPauzu(dioId)}"
+                                    styleClass="action-btn"
+                                >
+                                    <f:ajax render="upravljanjeForm statusPoruka" />
+                                </h:commandButton>
+                            </td>
+                            <td>
+                                <h:commandButton value="Start" action="#{upravljanjeServerom.aktivirajStart(dioId)}"
+                                    styleClass="action-btn"
+                                >
+                                    <f:ajax render="upravljanjeForm statusPoruka" />
+                                </h:commandButton>
+                            </td>
+                        </tr>
+                    </ui:repeat>
+                </table>
+                <div style="text-align: right;">
+                    <h:commandButton value="Završi rad poslužitelja" action="#{upravljanjeServerom.krajRada}"
+                        styleClass="action-btn danger-btn"
+                    >
+                        <f:ajax render="upravljanjeForm statusPoruka" />
+                    </h:commandButton>
+                </div>
+                <span class="status-message">
+                    <h:outputText id="statusPoruka" value="#{upravljanjeServerom.statusPoruka}" />
+                </span>
+            </h:form>
+        </div>
+    </ui:define>
+    <ui:define name="nav"/>
+</ui:composition>

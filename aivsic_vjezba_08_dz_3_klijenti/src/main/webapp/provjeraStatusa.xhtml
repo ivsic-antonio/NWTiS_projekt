@@ -1,0 +1,60 @@
+<ui:composition template="predlozak.xhtml"
+    xmlns:ui="jakarta.faces.facelets"
+    xmlns:h="jakarta.faces.html">
+
+    <ui:define name="title">Status poslužitelja</ui:define>
+    <ui:define name="content">
+        <style>
+            .status-card {
+                max-width: 420px;
+                margin: 50px auto 0 auto;
+                background: #f7fafd;
+                border-radius: 14px;
+                box-shadow: 0 2px 16px #0002;
+                padding: 36px 32px 32px 32px;
+                text-align: center;
+            }
+            .status-title {
+                font-size: 1.6em;
+                color: #1976d2;
+                font-weight: bold;
+                margin-bottom: 24px;
+                letter-spacing: 1px;
+            }
+            .status-label {
+                font-size: 1.15em;
+                color: #1976d2;
+                font-weight: 500;
+                margin-right: 10px;
+            }
+            .status-badge {
+                display: inline-block;
+                min-width: 90px;
+                padding: 9px 0;
+                border-radius: 22px;
+                font-size: 1.15em;
+                font-weight: bold;
+                letter-spacing: 1px;
+                background: #d7f7d7;
+                color: #218838;
+                border: 1.5px solid #b2e9b2;
+                transition: background 0.2s, color 0.2s;
+            }
+            .status-badge.down {
+                background: #ffeaea;
+                color: #c82333;
+                border: 1.5px solid #f5b2b2;
+            }
+        </style>
+        <div class="status-card">
+            <div class="status-title">Status poslužitelja Partner</div>
+            <div>
+                <span class="status-label">Status:</span>
+                <h:outputText
+                    value="#{provjeraStatusa.provjeraPosluzitelja() ? 'RADI' : 'NE RADI'}"
+                    styleClass="#{provjeraStatusa.provjeraPosluzitelja() ? 'status-badge' : 'status-badge down'}"
+                />
+            </div>
+        </div>
+    </ui:define>
+</ui:composition>

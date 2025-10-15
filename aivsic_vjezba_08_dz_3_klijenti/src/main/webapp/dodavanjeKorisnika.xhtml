@@ -1,0 +1,117 @@
+<ui:composition template="predlozak.xhtml"
+	xmlns:ui="jakarta.faces.facelets" xmlns:h="jakarta.faces.html">
+
+	<ui:define name="title">Dodavanje novog korisnika</ui:define>
+	<ui:define name="content">
+		<style>
+.user-form-card {
+	max-width: 420px;
+	margin: 40px auto 0 auto;
+	background: #f7fafd;
+	border-radius: 14px;
+	box-shadow: 0 2px 16px #0002;
+	padding: 32px 32px 24px 32px;
+}
+
+.user-form-title {
+	font-size: 1.6em;
+	color: #1976d2;
+	font-weight: bold;
+	margin-bottom: 20px;
+	text-align: center;
+	letter-spacing: 1px;
+}
+
+.user-form-table {
+	width: 100%;
+}
+
+.user-form-table td {
+	padding: 10px 8px;
+}
+
+.user-form-label {
+	font-weight: 500;
+	color: #1976d2;
+	font-size: 1.08em;
+}
+
+.user-form-input {
+	width: 100%;
+	padding: 7px 8px;
+	border: 1px solid #bcdffb;
+	border-radius: 7px;
+	font-size: 1em;
+	background: #fff;
+	transition: border 0.15s;
+}
+
+.user-form-input:focus {
+	border: 1.5px solid #1976d2;
+	outline: none;
+}
+
+.user-form-btn {
+	background: #1976d2;
+	color: #fff;
+	border: none;
+	border-radius: 8px;
+	padding: 10px 24px;
+	font-size: 1.1em;
+	font-weight: 500;
+	cursor: pointer;
+	margin-top: 18px;
+	transition: background 0.15s;
+	display: block;
+	width: 100%;
+}
+
+.user-form-btn:hover {
+	background: #1565c0;
+}
+
+.user-form-message {
+	display: block;
+	margin-top: 18px;
+	font-size: 1.08em;
+	font-weight: bold;
+	color: #218838;
+	text-align: center;
+	min-height: 24px;
+}
+</style>
+
+		<div class="user-form-card">
+			<div class="user-form-title">Dodavanje novog korisnika</div>
+			<h:form>
+				<h:panelGrid columns="2" styleClass="user-form-table"
+					columnClasses="user-form-label,user-form-input">
+					<h:outputLabel for="korisnik" value="Korisnik:" />
+					<h:inputText id="korisnik" value="#{dodavanjeKorisnika.korisnik}"
+						required="true" styleClass="user-form-input" />
+
+					<h:outputLabel for="ime" value="Ime:" />
+					<h:inputText id="ime" value="#{dodavanjeKorisnika.ime}"
+						required="true" styleClass="user-form-input" />
+
+					<h:outputLabel for="prezime" value="Prezime:" />
+					<h:inputText id="prezime" value="#{dodavanjeKorisnika.prezime}"
+						required="true" styleClass="user-form-input" />
+
+					<h:outputLabel for="email" value="Email:" />
+					<h:inputText id="email" value="#{dodavanjeKorisnika.email}"
+						required="true" styleClass="user-form-input" />
+
+					<h:outputLabel for="lozinka" value="Lozinka:" />
+					<h:inputSecret id="lozinka" value="#{dodavanjeKorisnika.lozinka}"
+						required="true" styleClass="user-form-input" />
+				</h:panelGrid>
+				<h:commandButton value="Dodaj korisnika"
+					action="#{dodavanjeKorisnika.registriraj}"
+					styleClass="user-form-btn" />
+				<h:outputText value="#{dodavanjeKorisnika.poruka}"
+					styleClass="user-form-message" />
+			</h:form>
+		</div>
+	</ui:define>
+</ui:composition>

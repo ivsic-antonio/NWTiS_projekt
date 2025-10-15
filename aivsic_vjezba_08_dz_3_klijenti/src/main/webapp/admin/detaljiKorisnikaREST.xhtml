@@ -1,0 +1,57 @@
+<ui:composition template="/predlozak.xhtml"
+    xmlns:ui="jakarta.faces.facelets"
+    xmlns:h="jakarta.faces.html"
+    xmlns:f="jakarta.faces.core">
+
+    <ui:define name="title">Detalji korisnika</ui:define>
+    <ui:define name="content">
+        <f:metadata>
+            <f:viewParam name="id" value="#{detaljiKorisnika.korisnikId}" />
+            <f:event type="preRenderView" listener="#{detaljiKorisnika.ucitajKorisnika(detaljiKorisnika.korisnikId)}" />
+        </f:metadata>
+        <style>
+            .detalji-card {
+                max-width: 420px;
+                margin: 40px auto 0 auto;
+                background: #f7fafd;
+                border-radius: 14px;
+                box-shadow: 0 2px 16px #0002;
+                padding: 32px 32px 24px 32px;
+            }
+            .detalji-title {
+                font-size: 1.4em;
+                color: #1976d2;
+                font-weight: bold;
+                margin-bottom: 18px;
+                text-align: center;
+            }
+            .detalji-table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+            .detalji-table td {
+                padding: 9px 10px;
+            }
+            .detalji-label {
+                font-weight: 500;
+                color: #1976d2;
+                min-width: 100px;
+            }
+        </style>
+        <div class="detalji-card">
+            <div class="detalji-title">Detalji korisnika</div>
+            <h:panelGrid columns="2" styleClass="detalji-table">
+                <h:outputText value="Ime:" styleClass="detalji-label" />
+                <h:outputText value="#{detaljiKorisnika.korisnik.ime()}" />
+                <h:outputText value="Prezime:" styleClass="detalji-label" />
+                <h:outputText value="#{detaljiKorisnika.korisnik.prezime()}" />
+                <h:outputText value="Email:" styleClass="detalji-label" />
+                <h:outputText value="#{detaljiKorisnika.korisnik.email()}" />
+                <h:outputText value="Lozinka:" styleClass="detalji-label" />
+                <h:outputText value="#{detaljiKorisnika.korisnik.lozinka()}" />
+                
+                
+            </h:panelGrid>
+        </div>
+    </ui:define>
+</ui:composition>

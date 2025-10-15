@@ -1,0 +1,63 @@
+<ui:composition template="/predlozak.xhtml"
+    xmlns:ui="jakarta.faces.facelets"
+    xmlns:h="jakarta.faces.html"
+    xmlns:f="jakarta.faces.core">
+
+    <ui:define name="title">Pregled korisnika</ui:define>
+    <ui:define name="content">
+        <style>
+            .korisnici-card {
+                max-width: 600px;
+                margin: 40px auto 0 auto;
+                background: #f7fafd;
+                border-radius: 14px;
+                box-shadow: 0 2px 16px #0002;
+                padding: 32px 32px 24px 32px;
+            }
+            .korisnici-title {
+                font-size: 1.5em;
+                color: #1976d2;
+                font-weight: bold;
+                margin-bottom: 20px;
+                text-align: center;
+            }
+            .korisnici-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 16px;
+            }
+            .korisnici-table th, .korisnici-table td {
+                padding: 11px 14px;
+                border-bottom: 1px solid #e3eaf6;
+                text-align: left;
+            }
+            .korisnici-table th {
+                background: #e3eaf6;
+                color: #1976d2;
+                font-weight: 600;
+            }
+            .korisnik-link {
+                color: #1976d2;
+                font-weight: 500;
+                text-decoration: none;
+                transition: color 0.15s;
+            }
+            .korisnik-link:hover {
+                color: #1565c0;
+                text-decoration: underline;
+            }
+        </style>
+        <div class="korisnici-card">
+            <div class="korisnici-title">Popis korisnika</div>
+            <h:dataTable value="#{pregledKorisnika.korisnici}" var="korisnik" styleClass="korisnici-table">
+                <h:column>
+                    <f:facet name="header">Ime i prezime</f:facet>
+                    <h:link outcome="admin/detaljiKorisnikaREST.xhtml" styleClass="korisnik-link">
+                        #{korisnik.ime()} #{korisnik.prezime()}
+                        <f:param name="id" value="#{korisnik.id()}" />
+                    </h:link>
+                </h:column>
+            </h:dataTable>
+        </div>
+    </ui:define>
+</ui:composition>

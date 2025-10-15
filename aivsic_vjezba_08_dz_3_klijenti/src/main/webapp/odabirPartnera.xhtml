@@ -1,0 +1,117 @@
+<ui:composition template="predlozak.xhtml"
+    xmlns:ui="jakarta.faces.facelets"
+    xmlns:h="jakarta.faces.html"
+    xmlns:f="jakarta.faces.core">
+
+    <ui:define name="title">Zadaća 3 - Odabir partnera/restorana</ui:define>
+    <ui:define name="content">
+        <style>
+            .partner-card {
+                max-width: 470px;
+                margin: 40px auto 0 auto;
+                background: #f7fafd;
+                border-radius: 14px;
+                box-shadow: 0 2px 16px #0002;
+                padding: 36px 36px 28px 36px;
+            }
+            .partner-title {
+                font-size: 1.5em;
+                color: #1976d2;
+                font-weight: bold;
+                margin-bottom: 28px;
+                text-align: center;
+            }
+            .partner-form-row {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-bottom: 18px;
+            }
+            .partner-label {
+                font-weight: 500;
+                color: #1976d2;
+                margin-right: 12px;
+                font-size: 1.1em;
+                min-width: 70px;
+                text-align: right;
+            }
+            .partner-select {
+                padding: 8px 12px;
+                border: 1.5px solid #bcdffb;
+                border-radius: 7px;
+                font-size: 1.08em;
+                background: #fff;
+                min-width: 210px;
+                transition: border 0.15s;
+            }
+            .partner-select:focus {
+                border: 1.5px solid #1976d2;
+                outline: none;
+            }
+            .partner-btn {
+                background: #1976d2;
+                color: #fff;
+                border: none;
+                border-radius: 8px;
+                padding: 10px 26px;
+                font-size: 1.1em;
+                font-weight: 500;
+                cursor: pointer;
+                margin-top: 16px;
+                transition: background 0.15s;
+            }
+            .partner-btn:hover {
+                background: #1565c0;
+            }
+            .partner-actions {
+                margin-top: 36px;
+                text-align: center;
+            }
+            .partner-action-btn {
+                margin: 0 12px;
+                padding: 12px 32px;
+                background: #1976d2;
+                color: white;
+                border-radius: 9px;
+                border: none;
+                font-size: 1.1em;
+                font-weight: 500;
+                cursor: pointer;
+                transition: background 0.15s;
+                display: inline-block;
+                box-shadow: 0 2px 8px #1976d220;
+            }
+            .partner-action-btn:hover {
+                background: #1252a5;
+            }
+        </style>
+        <div class="partner-card">
+            <div class="partner-title">Odabir partnera/restorana</div>
+            <h:form>
+                <div class="partner-form-row">
+                    <span class="partner-label">Partner:</span>
+                    <h:selectOneMenu value="#{odabirParnera.partner}" styleClass="partner-select">
+                        <f:selectItems value="#{odabirParnera.partneri}" var="p"
+                            itemLabel="#{p.naziv()} - #{p.vrstaKuhinje()}"
+                            itemValue="#{p.id()}" />
+                    </h:selectOneMenu>
+                </div>
+                <div style="text-align:center;">
+                    <h:commandButton id="submit" value="Odaberi partnera"
+                        action="#{odabirParnera.odaberiPartnera}" styleClass="partner-btn" />
+                </div>
+            </h:form>
+
+            <h:panelGroup rendered="#{prijavaKorisnika.partnerOdabran}">
+                <div class="partner-actions">
+                    <h:button value="Pregled jelovnika" outcome="privatno/pregledJelovnika.xhtml"
+                        styleClass="partner-action-btn" />
+                    <h:button value="Pregled karte pića" outcome="privatno/pregledKartaPica.xhtml"
+                        styleClass="partner-action-btn" />
+                </div>
+            </h:panelGroup>
+        </div>
+    </ui:define>
+    <ui:define name="nav">
+    </ui:define>
+</ui:composition>

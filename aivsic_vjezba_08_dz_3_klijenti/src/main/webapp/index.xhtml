@@ -1,0 +1,88 @@
+<ui:composition template="predlozak.xhtml"
+	xmlns:ui="jakarta.faces.facelets" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core">
+
+	<ui:define name="title">Zadaća 3 - Početak Partner</ui:define>
+	<ui:define name="content">
+		<style>
+.menu-container {
+	max-width: 420px;
+	margin: 40px auto 0 auto;
+	background: #f7fafd;
+	border-radius: 14px;
+	box-shadow: 0 2px 16px #0002;
+	padding: 32px 24px 24px 24px;
+}
+
+.menu-list {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.menu-item {
+	margin-bottom: 16px;
+	transition: background 0.18s;
+	border-radius: 9px;
+}
+
+.menu-link {
+	display: flex;
+	align-items: center;
+	text-decoration: none;
+	font-size: 1.14em;
+	color: #1976d2;
+	font-weight: 500;
+	padding: 14px 18px;
+	border-radius: 9px;
+	transition: background 0.18s, color 0.18s;
+}
+
+.menu-link:hover {
+	background: #e3eaf6;
+	color: #0d47a1;
+}
+
+.menu-icon {
+	font-size: 1.35em;
+	margin-right: 15px;
+	opacity: 0.7;
+}
+</style>
+		<!-- You can use emoji icons or FontAwesome if available -->
+		<div class="menu-container">
+			<ul class="menu-list">
+				<ui:fragment
+					rendered="#{prijavaKorisnika.prijavljen and (!prijavaKorisnika.partnerOdabran)}">
+					<li class="menu-item"><h:link outcome="odabirPartnera.xhtml"
+							styleClass="menu-link">
+							<span class="menu-icon">🤝</span>
+                            Odabir partnera
+                        </h:link></li>
+				</ui:fragment>
+				<li class="menu-item"><h:link outcome="provjeraStatusa.xhtml"
+						styleClass="menu-link">
+						<span class="menu-icon">🩺</span>
+                        Provjera statusa poslužitelja
+                    </h:link></li>
+				<li class="menu-item"><h:link
+						outcome="dodavanjeKorisnika.xhtml" styleClass="menu-link">
+						<span class="menu-icon">➕</span>
+                        Dodavanje novog korisnika
+                    </h:link></li>
+				<li class="menu-item"><h:link outcome="admin/pregledKorisnikaREST.xhtml"
+						styleClass="menu-link">
+						<span class="menu-icon">👥</span>Pregled korisnika</h:link></li>
+				<li class="menu-item"><h:link
+						outcome="admin/nadzornaKonzolaPartnera.xhtml"
+						styleClass="menu-link">
+						<span class="menu-icon">🖥️</span>
+                        Nadzorna konzola partnera/restorana
+                    </h:link></li>
+
+			</ul>
+		</div>
+	</ui:define>
+	<ui:define name="nav">
+	</ui:define>
+</ui:composition>

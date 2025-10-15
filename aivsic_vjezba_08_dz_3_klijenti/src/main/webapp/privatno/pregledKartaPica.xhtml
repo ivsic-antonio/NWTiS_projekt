@@ -1,0 +1,62 @@
+<ui:composition template="/predlozak.xhtml"
+    xmlns:ui="jakarta.faces.facelets"
+    xmlns:h="jakarta.faces.html"
+    xmlns:f="jakarta.faces.core">
+
+    <ui:define name="title">Pregled karte pića</ui:define>
+    <ui:define name="content">
+        <style>
+            .drinks-card {
+                max-width: 700px;
+                margin: 40px auto 0 auto;
+                background: #f7fafd;
+                border-radius: 14px;
+                box-shadow: 0 2px 16px #0002;
+                padding: 32px 32px 24px 32px;
+            }
+            .drinks-title {
+                font-size: 1.5em;
+                color: #1976d2;
+                font-weight: bold;
+                margin-bottom: 20px;
+                text-align: center;
+            }
+            .drinks-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 16px;
+            }
+            .drinks-table th, .drinks-table td {
+                padding: 11px 14px;
+                border-bottom: 1px solid #e3eaf6;
+                text-align: left;
+            }
+            .drinks-table th {
+                background: #e3eaf6;
+                color: #1976d2;
+                font-weight: 600;
+            }
+        </style>
+        <div class="drinks-card">
+            <div class="drinks-title">Karta pića</div>
+            <h:dataTable value="#{pregledKartaPica.kartaPica}" var="pice" styleClass="drinks-table">
+                <h:column>
+                    <f:facet name="header">ID</f:facet>
+                    #{pice.id()}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Naziv</f:facet>
+                    #{pice.naziv()}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Količina</f:facet>
+                    #{pice.kolicina()}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Cijena (€)</f:facet>
+                    #{pice.cijena()}
+                </h:column>
+            </h:dataTable>
+        </div>
+    </ui:define>
+</ui:composition>
